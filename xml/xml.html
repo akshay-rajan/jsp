@@ -1,4 +1,4 @@
-<html>
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
  Licensed to the Apache Software Foundation (ASF) under one or more
   contributor license agreements.  See the NOTICE file distributed with
@@ -16,16 +16,56 @@
   limitations under the License.
 -->
 
+
+
+
+
+
+  String getDateTimeStr(Locale l) {
+    DateFormat df = SimpleDateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM, l);
+    return df.format(new Date());
+  }
+
+
+<html>
 <head>
-<title>Untitled Document</title>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Example JSP in XML format</title>
+<link rel="stylesheet" href="..\css\modern.css">
 </head>
 
-<body bgcolor="#FFFFFF">
-<p><font color="#0000FF"><a href="xml.jsp"><img src="../images/execute.gif" align="right" border="0"></a><a href="../index.html"><img src="../images/return.gif" width="24" height="24" align="right" border="0"></a></font></p>
+<body><main>
+This is the output of a simple JSP using XML format.
+<br />
 
-<h3><a href="xml.jsp.html">Source Code for XML syntax Example<font color="#0000FF"></a>
-  </font> </h3>
+<div>Use a jsp:scriptlet to loop from 1 to 10: </div>
 
+// Note we need to declare CDATA because we don't escape the less than symbol
+<![CDATA[
+  for (int i = 1; i<=10; i++) {
+    out.println(i);
+    if (i < 10) {
+      out.println(", ");
+    }
+  }
+]]>
+
+
+<!-- Because I omit br's end tag, declare it as CDATA -->
+<![CDATA[
+  <br><br>
+]]>
+
+<div align="left">
+  Use a jsp:expression to write the date and time in the browser's locale:
+  getDateTimeStr(request.getLocale())
+</div>
+
+
+
+  &lt;p&gt;This sentence is enclosed in a jsp:text element.&lt;/p&gt;
+
+
+</main><footer>Made with Antigravity by Akshay</footer>
 </body>
 </html>
+

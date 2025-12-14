@@ -1,0 +1,33 @@
+
+
+<html>
+<head>
+<title>Shopping Cart Example</title>
+<link rel="stylesheet" href="..\css\modern.css">
+</head>
+
+<body bgcolor="white"><main>
+<font size = 5 color="#CC0000">
+
+<form type=POST action=carts.jsp>
+<br>
+Please enter item to add or remove:
+<br>
+Select Item:
+
+<select name="itemId">
+
+  <option value="[item.ordinal()]">[item.getTitle()]</option>
+
+</select>
+
+<br> <br>
+<INPUT TYPE=submit name="submit" value="add">
+<INPUT TYPE=submit name="submit" value="remove">
+
+</form>
+
+</font>
+</main><footer>Made with Antigravity by Akshay</footer>
+</body>
+</html>

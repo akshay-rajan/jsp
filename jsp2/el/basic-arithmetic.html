@@ -1,30 +1,75 @@
+
 <html>
-<!--
- Licensed to the Apache Software Foundation (ASF) under one or more
-  contributor license agreements.  See the NOTICE file distributed with
-  this work for additional information regarding copyright ownership.
-  The ASF licenses this file to You under the Apache License, Version 2.0
-  (the "License"); you may not use this file except in compliance with
-  the License.  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
--->
-<head>
-<title>View Source Code</title>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <head>
+    <title>JSP 2.0 Expression Language - Basic Arithmetic</title>
+  <link rel="stylesheet" href="..\..\css\modern.css">
 </head>
-
-<body bgcolor="#FFFFFF">
-<p><font color="#0000FF"><a href="basic-arithmetic.jsp"><img src="../../images/execute.gif" align="right" border="0"></a><a href="../../index.html"><img src="../../images/return.gif" width="24" height="24" align="right" border="0"></a></font></p>
-
-<h3><a href="basic-arithmetic.jsp.html">Source Code for Basic Arithmetic Example<font color="#0000FF"></a>
-  </font> </h3>
-
+  <body><main>
+    <h1>JSP 2.0 Expression Language - Basic Arithmetic</h1>
+    <hr>
+    This example illustrates basic Expression Language arithmetic.
+    Addition (+), subtraction (-), multiplication (*), division (/ or div),
+    and modulus (% or mod) are all supported.  Error conditions, like
+    division by zero, are handled gracefully.
+    <br>
+    <blockquote>
+      <code>
+        <table border="1">
+          <thead>
+        <td><b>EL Expression</b></td>
+        <td><b>Result</b></td>
+      </thead>
+      <tr>
+        <td>${1}</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td>${1 + 2}</td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td>${1.2 + 2.3}</td>
+        <td>3.5</td>
+      </tr>
+      <tr>
+        <td>${1.2E4 + 1.4}</td>
+        <td>12001.4</td>
+      </tr>
+      <tr>
+        <td>${-4 - 2}</td>
+        <td>-6</td>
+      </tr>
+      <tr>
+        <td>${21 * 2}</td>
+        <td>42</td>
+      </tr>
+      <tr>
+        <td>${3/4}</td>
+        <td>0.75</td>
+      </tr>
+      <tr>
+        <td>${3 div 4}</td>
+        <td>0.75</td>
+      </tr>
+      <tr>
+        <td>${3/0}</td>
+        <td>${3/0}</td>
+      </tr>
+      <tr>
+        <td>${10%4}</td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td>${10 mod 4}</td>
+        <td>2</td>
+      </tr>
+    <tr>
+      <td>${(1==2) ? 3 : 4}</td>
+      <td>4</td>
+    </tr>
+    </table>
+      </code>
+    </blockquote>
+  </main><footer>Made with Antigravity by Akshay</footer>
 </body>
 </html>
